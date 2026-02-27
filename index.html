@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S&G Mates del Sur — Tradición Uruguaya en Paraguay</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --verde:    #1B3828;
+  --verde-md: #2C5440;
+  --crema:    #F4EAD5;
+  --crema-os: #E8D9BC;
+  --terracota:#B85934;
+  --oro:      #C49535;
+  --ink:      #12100A;
+  --blanco:   #FDFAF4;
+  --texto-lt: #5a4d3a;
+}
+
+html { scroll-behavior:smooth; }
+body { background:var(--blanco); color:var(--ink); font-family:'Outfit',sans-serif; overflow-x:hidden; cursor:none; }
+
+::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-track{background:var(--crema)} ::-webkit-scrollbar-thumb{background:var(--verde-md);border-radius:3px}
+
+/* ── CURSOR ── */
+.cur { position:fixed;width:10px;height:10px;background:var(--terracota);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:multiply; }
+.cur-r { position:fixed;width:36px;height:36px;border:1.5px solid var(--terracota);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s,top .12s,width .3s,height .3s;mix-blend-mode:multiply; }
+.cur.h{width:18px;height:18px;background:var(--oro)} .cur-r.h{width:56px;height:56px;border-color:var(--oro)}
+
+/* ── GRAIN ── */
+body::after { content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ── TOPBAR ── */
+.topbar { background:var(--verde); color:rgba(244,234,213,.65); text-align:center; padding:9px 20px; font-size:11px; letter-spacing:2px; text-transform:uppercase; }
+
+/* ── NAV ── */
+nav { position:sticky;top:0;z-index:500;background:rgba(253,250,244,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--crema-os);display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:76px; }
+.nav-brand { display:flex;align-items:center;gap:14px;text-decoration:none; }
+.nav-brand img { height:50px;width:auto;object-fit:contain; }
+.nav-brand-sub { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--terracota);margin-top:2px; }
+.nav-links { display:flex;gap:36px;align-items:center; }
+.nav-links a { font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);text-decoration:none;opacity:.55;transition:opacity .2s,color .2s; }
+.nav-links a:hover { opacity:1;color:var(--verde); }
+.nav-cta { padding:10px 24px;background:var(--verde);color:var(--crema) !important;opacity:1 !important;border-radius:2px;transition:background .3s !important; }
+.nav-cta:hover { background:var(--terracota) !important; }
+
+/* ── HERO ── */
+.hero { display:grid;grid-template-columns:1fr 1fr;min-height:92vh;background:var(--crema);position:relative;overflow:hidden; }
+.hero-left { display:flex;flex-direction:column;justify-content:center;padding:80px 60px 80px 80px;position:relative;z-index:2; }
+.hero-eyebrow { display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--terracota);margin-bottom:28px;opacity:0;animation:up .7s ease .2s forwards; }
+.hero-eyebrow::before { content:'';width:32px;height:1px;background:var(--terracota); }
+.hero-h1 { font-family:'Cormorant Garamond',serif;font-size:clamp(52px,6vw,90px);font-weight:700;line-height:.95;color:var(--verde);opacity:0;animation:up .7s ease .35s forwards; }
+.hero-h1 em { font-style:italic;color:var(--terracota);display:block; }
+.hero-sub { margin-top:28px;max-width:420px;font-size:15px;line-height:1.8;color:var(--texto-lt);font-weight:300;opacity:0;animation:up .7s ease .5s forwards; }
+.hero-btns { margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:up .7s ease .62s forwards; }
+.btn { display:inline-flex;align-items:center;gap:8px;padding:14px 30px;font-family:'Outfit',sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:all .3s;border:none;cursor:none; }
+.btn-fill { background:var(--verde);color:var(--crema); }
+.btn-fill:hover { background:var(--terracota);transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,56,40,.2); }
+.btn-wa { background:white;color:var(--verde);border:1.5px solid var(--crema-os); }
+.btn-wa:hover { background:#25D366;color:white;border-color:#25D366;transform:translateY(-2px); }
+.hero-proof { margin-top:44px;display:flex;align-items:center;gap:14px;opacity:0;animation:up .7s ease .75s forwards; }
+.proof-avs { display:flex; }
+.proof-av { width:34px;height:34px;border-radius:50%;background:var(--verde-md);border:2px solid var(--crema);margin-left:-7px;display:flex;align-items:center;justify-content:center;font-size:13px; }
+.proof-av:first-child{margin-left:0}
+.proof-text strong { display:block;font-size:14px;color:var(--verde); }
+.proof-text span { font-size:12px;color:var(--texto-lt); }
+.hero-right { position:relative;overflow:hidden;opacity:0;animation:fadeIn .9s ease .3s forwards; }
+.hero-right img { width:100%;height:100%;object-fit:cover;object-position:center 25%; }
+.hero-overlay { position:absolute;inset:0;background:linear-gradient(to right,var(--crema) 0%,transparent 14%);pointer-events:none; }
+.hero-strip { position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--terracota);z-index:2; }
+.hero-badge { position:absolute;bottom:48px;left:48px;z-index:3;background:rgba(253,250,244,.92);backdrop-filter:blur(8px);padding:20px 28px;border-left:3px solid var(--oro);opacity:0;animation:up .7s ease .9s forwards; }
+.hero-badge-num { font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--verde);line-height:1; }
+.hero-badge-label { font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--terracota);margin-top:4px; }
+.deco { position:absolute;border-radius:50%;pointer-events:none; }
+.deco-1{width:400px;height:400px;border:1px solid rgba(26,56,40,.05);bottom:-100px;right:-100px}
+.deco-2{width:180px;height:180px;border:1px solid rgba(184,89,52,.08);top:80px;left:60px}
+
+/* ── MARQUEE ── */
+.marquee-wrap { background:var(--verde);padding:13px 0;overflow:hidden;border-top:3px solid var(--terracota); }
+.marquee-track { display:flex;animation:scroll 24s linear infinite;white-space:nowrap; }
+.marquee-item { font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:rgba(244,234,213,.65);padding:0 28px;flex-shrink:0; }
+.marquee-sep { color:var(--oro);font-size:12px;display:flex;align-items:center;flex-shrink:0; }
+
+/* ── SECTION HELPERS ── */
+.section { padding:100px 80px; }
+.label { font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terracota);margin-bottom:16px;display:flex;align-items:center;gap:10px; }
+.label::before { content:'';width:24px;height:1px;background:var(--terracota); }
+.label-light { color:var(--oro); }
+.label-light::before { background:var(--oro); }
+.heading { font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,58px);font-weight:700;line-height:1;color:var(--verde); }
+.heading em { font-style:italic;color:var(--terracota); }
+.heading-light { color:var(--crema); }
+.heading-light em { color:var(--oro) !important; }
+
+/* ── COLECCIÓN ── */
+.coleccion { background:var(--crema); }
+.coleccion-header { text-align:center;margin-bottom:70px; }
+.coleccion-header .label { justify-content:center; }
+.coleccion-header .label::before { display:none; }
+.coleccion-sub { max-width:500px;margin:16px auto 0;font-size:15px;color:var(--texto-lt);line-height:1.6;font-weight:300; }
+.sec-line { width:64px;height:2px;background:var(--terracota);margin:14px auto 0;border-radius:2px; }
+
+/* Product grid */
+.pgrid { display:grid;gap:3px;margin-bottom:3px; }
+.pgrid-4 { grid-template-columns:repeat(4,1fr); }
+.pgrid-3 { grid-template-columns:repeat(3,1fr); }
+
+.pcard { background:var(--blanco);overflow:hidden;transition:transform .35s cubic-bezier(.25,.46,.45,.94),box-shadow .35s; }
+.pcard:hover { transform:translateY(-5px);box-shadow:0 20px 48px rgba(27,56,40,.12);z-index:2; }
+
+.pimg { position:relative;height:240px;overflow:hidden;background:var(--crema-os); }
+.pimg img { width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.25,.46,.45,.94); }
+.pcard:hover .pimg img { transform:scale(1.05); }
+.pimg-ph { width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(27,56,40,.25); }
+.pimg-ph svg { width:38px;height:38px; }
+.pimg-ph span { font-size:10px;letter-spacing:1px; }
+
+.pbadge { position:absolute;top:14px;left:14px;background:rgba(27,56,40,.82);backdrop-filter:blur(6px);color:var(--crema);font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:2px; }
+
+.pinfo { padding:22px 24px 28px; }
+.pcat { font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--terracota);margin-bottom:6px; }
+.pname { font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--verde);margin-bottom:6px; }
+.pprice { font-size:16px;font-weight:600;color:var(--terracota);margin-bottom:10px;font-family:'Cormorant Garamond',serif; }
+.pdesc { font-size:12px;line-height:1.65;color:var(--texto-lt);margin-bottom:18px;font-weight:300; }
+.pbtn { width:100%;padding:11px;background:var(--crema);border:none;border-radius:2px;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--verde);cursor:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .25s;text-decoration:none;font-family:'Outfit',sans-serif; }
+.pbtn:hover { background:var(--verde);color:var(--crema); }
+
+/* ── HISTORIA ── */
+.historia { background:var(--blanco);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center; }
+.hfotos { display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative;height:520px; }
+.hfoto { overflow:hidden;background:var(--crema-os); }
+.hfoto img { width:100%;height:100%;object-fit:cover;display:block; }
+.hfoto-a { grid-row:span 2; }
+.hfoto-b { }
+.hfoto-c { background:var(--verde);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px; }
+.hfoto-c .big { font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--crema); }
+.hfoto-c .sm { font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(244,234,213,.5); }
+.hbadge { position:absolute;bottom:-20px;left:-20px;width:80px;height:80px;border-radius:50%;background:var(--terracota);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;z-index:2;box-shadow:0 6px 20px rgba(184,89,52,.35);font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;line-height:1.2; }
+
+.hlabel { font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--terracota);margin-bottom:16px;display:flex;align-items:center;gap:10px; }
+.hlabel::before { content:'';width:24px;height:1px;background:var(--terracota); }
+.hh2 { font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.1;color:var(--verde);margin-bottom:24px; }
+.hh2 em { font-style:italic;color:var(--terracota); }
+.hp { font-size:15px;line-height:1.8;color:var(--texto-lt);font-weight:300;margin-bottom:16px; }
+.hhr { border:none;border-top:1px solid var(--crema-os);margin:28px 0; }
+.hfeats { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+.hfeat { display:flex;gap:12px;align-items:flex-start; }
+.hfeat-ico { width:40px;height:40px;border-radius:50%;background:var(--crema);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px; }
+.hfeat-title { font-size:13px;font-weight:600;color:var(--verde);margin-bottom:4px; }
+.hfeat-desc { font-size:12px;color:var(--texto-lt);line-height:1.5; }
+
+/* ── BOMBILLAS (full width feature) ── */
+.bombillas { background:var(--verde);display:grid;grid-template-columns:55% 1fr; }
+.bomb-visual { position:relative;overflow:hidden;min-height:500px; }
+.bomb-visual img { width:100%;height:100%;object-fit:cover;object-position:center 30%; }
+.bomb-visual::after { content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 65%,var(--verde));pointer-events:none; }
+.bomb-content { padding:80px 60px;display:flex;flex-direction:column;justify-content:center; }
+.bomb-body { margin-top:24px;font-size:15px;line-height:1.8;color:rgba(244,234,213,.6);font-weight:300; }
+.bomb-feats { margin-top:36px;display:flex;flex-direction:column;gap:12px; }
+.bomb-feat { display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(244,234,213,.75); }
+.bomb-feat::before { content:'◆';color:var(--oro);font-size:7px;flex-shrink:0; }
+.bomb-price { margin-top:32px;display:flex;align-items:baseline;gap:12px; }
+.bomb-price-num { font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--oro); }
+.bomb-price-label { font-size:11px;letter-spacing:1px;color:rgba(244,234,213,.4);text-transform:uppercase; }
+
+/* ── GUÍA ── */
+.guia { background:var(--ink);padding:100px 80px;position:relative;overflow:hidden; }
+.guia::before { content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M0 0h20v20H0zM20 20h20v20H20z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none; }
+.guia-hd { text-align:center;margin-bottom:64px;position:relative; }
+.guia-lbl { font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--oro);margin-bottom:12px; }
+.guia-h2 { font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,54px);font-weight:700;color:var(--crema);line-height:1; }
+.guia-h2 em { font-style:italic;color:var(--terracota); }
+.guia-sub { max-width:480px;margin:16px auto 0;font-size:14px;color:rgba(244,234,213,.4);line-height:1.7; }
+.guia-steps { display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:20px;position:relative; }
+.gcard { background:rgba(255,255,255,.04);padding:40px 32px;text-align:center;border:1px solid rgba(255,255,255,.07);position:relative; }
+.gcard::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--terracota);transform:scaleX(0);transform-origin:left;transition:transform .3s; }
+.gcard:hover::before { transform:scaleX(1); }
+.gico { width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.08);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:24px; }
+.gtitle { font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--crema);margin-bottom:14px; }
+.gdesc { font-size:13px;line-height:1.7;color:rgba(244,234,213,.5); }
+.guia-tip { background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:20px 32px;font-size:14px;color:rgba(244,234,213,.7);display:flex;align-items:center;gap:14px;position:relative; }
+.guia-tip em { font-style:italic;font-weight:600;color:var(--crema); }
+
+/* ── CONFIANZA ── */
+.confianza { background:var(--crema);padding:100px 80px; }
+.confianza-hd { text-align:center;margin-bottom:60px; }
+.confianza-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:3px; }
+.ccard { background:var(--blanco);padding:36px 28px;transition:background .3s;position:relative;overflow:hidden; }
+.ccard::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--terracota);transform:scaleX(0);transform-origin:left;transition:transform .3s; }
+.ccard:hover::before { transform:scaleX(1); }
+.ccard:hover { background:white; }
+.cico { font-size:28px;margin-bottom:16px;display:block; }
+.ctitle { font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--verde);margin-bottom:10px; }
+.cdesc { font-size:13px;line-height:1.65;color:var(--texto-lt);font-weight:300; }
+
+/* ── CONTACTO ── */
+.contacto { background:var(--ink);padding:100px 80px;text-align:center; }
+.contacto-title { font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,84px);font-weight:700;line-height:.95;color:var(--crema);margin-bottom:56px; }
+.contacto-title em { font-style:italic;color:var(--terracota); }
+.contacto-cards { display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin-bottom:0; }
+.ccontact { background:#1a1510;padding:40px 52px;min-width:220px;text-align:center;transition:background .3s;text-decoration:none;display:block; }
+.ccontact:hover { background:var(--verde); }
+.ccontact-ico { font-size:28px;margin-bottom:14px;display:block; }
+.ccontact-lbl { font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin-bottom:10px; }
+.ccontact-val { font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--crema);font-weight:600; }
+
+/* ── FOOTER ── */
+footer { background:var(--verde);padding:60px 80px 32px; }
+.fgrid { display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:48px; }
+.fbrand img { height:48px;filter:brightness(0) invert(1) opacity(.8);margin-bottom:16px;display:block; }
+.fbrand-name { font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--crema);margin-bottom:4px; }
+.fbrand-sub { font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(244,234,213,.3);margin-bottom:16px; }
+.fbrand p { font-size:13px;line-height:1.7;color:rgba(244,234,213,.4);max-width:280px; }
+.fcol-title { font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(244,234,213,.3);margin-bottom:20px;font-weight:600; }
+.fci { display:flex;gap:10px;margin-bottom:14px;align-items:flex-start; }
+.fci .ico { color:rgba(244,234,213,.3);font-size:14px; }
+.fci span { font-size:13px;color:rgba(244,234,213,.6);line-height:1.4; }
+.finsta { background:rgba(255,255,255,.06);border-radius:2px;padding:16px;display:flex;gap:12px;align-items:center;text-decoration:none;transition:background .2s;border:1px solid rgba(255,255,255,.07); }
+.finsta:hover { background:rgba(255,255,255,.1); }
+.finsta-h { font-size:14px;font-weight:600;color:var(--crema); }
+.finsta-s { font-size:11px;color:rgba(244,234,213,.3); }
+.fhr { border:none;border-top:1px solid rgba(255,255,255,.07);margin-bottom:24px; }
+.fbot { display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px; }
+.fbot span { font-size:11px;color:rgba(244,234,213,.25); }
+
+/* ── WA FLOAT ── */
+.wa-float { position:fixed;bottom:28px;right:28px;z-index:800;width:56px;height:56px;border-radius:50%;background:#25D366;box-shadow:0 4px 20px rgba(37,211,102,.4);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:26px;transition:transform .2s,box-shadow .2s; }
+.wa-float:hover { transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.55); }
+
+/* ── DIVIDER ── */
+.divider { height:1px;background:var(--crema-os);margin:0 80px; }
+
+/* ── REVEAL ── */
+.r { opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease; }
+.r.v { opacity:1;transform:translateY(0); }
+.r2{transition-delay:.12s} .r3{transition-delay:.24s} .r4{transition-delay:.36s}
+
+/* ── KEYFRAMES ── */
+@keyframes up { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) {
+  .pgrid-4{grid-template-columns:repeat(2,1fr)}
+  .confianza-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px) {
+  nav{padding:0 24px} .nav-links{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:90px 28px 48px}
+  .hero-right{height:65vw}
+  .historia{grid-template-columns:1fr;padding:60px 28px;gap:52px}
+  .hfotos{height:300px}
+  .bombillas{grid-template-columns:1fr}
+  .bomb-visual{min-height:300px}
+  .bomb-visual::after{background:linear-gradient(to bottom,transparent 55%,var(--verde))}
+  .section,.guia,.confianza,.contacto{padding:60px 28px}
+  .guia-steps{grid-template-columns:1fr}
+  .pgrid-3{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr;gap:40px}
+  footer{padding:40px 28px 28px}
+  .divider{margin:0 28px}
+}
+@media(max-width:600px) {
+  .pgrid-4,.pgrid-3{grid-template-columns:1fr}
+  .confianza-grid{grid-template-columns:1fr}
+  .hfeats{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .btn{justify-content:center}
+  .contacto-cards{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="c"></div>
+<div class="cur-r" id="cr"></div>
+
+<div class="topbar">✦ Tradición uruguaya traída a Paraguay · Envíos a todo el país · Since 2026 ✦</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <img src="imagenes/Logo.png" alt="S&G Mates del Sur">
+    <div class="nav-brand-sub">Mates del Sur</div>
+  </a>
+  <div class="nav-links">
+    <a href="#coleccion">Colección</a>
+    <a href="#historia">Nuestra Historia</a>
+    <a href="#guia">Guía del Mate</a>
+    <a href="#contacto" class="nav-cta btn">Consultar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <p class="hero-eyebrow">S&G Mates del Sur</p>
+    <h1 class="hero-h1">El arte de<br><em>compartir</em><br>un buen mate.</h1>
+    <p class="hero-sub">Mates artesanales traídos directamente desde Montevideo a Hohenau. Autenticidad en cada detalle, calabaza por calabaza.</p>
+    <div class="hero-btns">
+      <a href="#coleccion" class="btn btn-fill">Explorar colección →</a>
+      <a href="https://wa.me/595983465528?text=Hola!%20Quiero%20consultar%20sobre%20sus%20mates%20🧉" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-avs">
+        <div class="proof-av">😊</div><div class="proof-av">😄</div><div class="proof-av">🙂</div>
+      </div>
+      <div class="proof-text">
+        <strong>+100 mates vendidos</strong>
+        <span>Clientes felices en todo Paraguay</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="imagenes/Especial2.jpg" alt="Mate S&G">
+    <div class="hero-overlay"></div>
+    <div class="hero-strip"></div>
+
+  </div>
+  <div class="deco deco-1"></div>
+  <div class="deco deco-2"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Mates Tradicionales</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Mates Imperiales</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Mates Torpedos</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Mates Camioneros</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Bombillas de Alpaca</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Ediciones Especiales</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Mates Tradicionales</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Mates Imperiales</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Mates Torpedos</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Mates Camioneros</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Bombillas de Alpaca</span><span class="marquee-sep">◆</span>
+    <span class="marquee-item">Ediciones Especiales</span><span class="marquee-sep">◆</span>
+  </div>
+</div>
+
+<!-- COLECCIÓN -->
+<section class="section coleccion" id="coleccion">
+  <div class="coleccion-header r">
+    <p class="label">02 — Colecciones</p>
+    <h2 class="heading">Nuestra <em>Colección</em></h2>
+    <div class="sec-line"></div>
+    <p class="coleccion-sub">Cada mate es una pieza única. Seleccionamos las mejores calabazas uruguayas para traer la verdadera experiencia matera a tus manos.</p>
+  </div>
+
+  <!-- Fila 1 — 4 productos -->
+  <div class="pgrid pgrid-4">
+    <div class="pcard r">
+      <div class="pimg">
+        <div class="pimg-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Foto próximamente</span></div>
+        <span class="pbadge">Para Principiantes</span>
+      </div>
+      <div class="pinfo">
+        <p class="pcat">Colección Base</p>
+        <h3 class="pname">Mate Tradicional</h3>
+        <div class="pprice">Gs. 100.000</div>
+        <p class="pdesc">Interior de cerámica, ideal para quienes buscan facilidad de limpieza y sabor puro.</p>
+        <a class="pbtn" href="https://wa.me/595983465528?text=Hola!%20Me%20interesa%20el%20Mate%20Tradicional%20🧉" target="_blank">💬 Consultar</a>
+      </div>
+    </div>
+    <div class="pcard r r2">
+      <div class="pimg"><img src="imagenes/Torpedos.jpg" alt="Mates Torpedos"><span class="pbadge">El Clásico</span></div>
+      <div class="pinfo">
+        <p class="pcat">Forma Clásica</p>
+        <h3 class="pname">Mate Torpedo</h3>
+        <div class="pprice">Gs. 150.000</div>
+        <p class="pdesc">Auténtica calabaza uruguaya, forrada en cuero liso con virola de aluminio.</p>
+        <a class="pbtn" href="https://wa.me/595983465528?text=Hola!%20Me%20interesa%20el%20Mate%20Torpedo%20🧉" target="_blank">💬 Consultar</a>
+      </div>
+    </div>
+    <div class="pcard r r3">
+      <div class="pimg"><img src="imagenes/Camioneros.jpg" alt="Mates Camioneros"><span class="pbadge">Más Vendido</span></div>
+      <div class="pinfo">
+        <p class="pcat">Capacidad Generosa</p>
+        <h3 class="pname">Mate Camionero</h3>
+        <div class="pprice">Gs. 200.000</div>
+        <p class="pdesc">Boca ancha, excelente agarre y calabaza seleccionada. Ideal para cebadas largas.</p>
+        <a class="pbtn" href="https://wa.me/595983465528?text=Hola!%20Me%20interesa%20el%20Mate%20Camionero%20🧉" target="_blank">💬 Consultar</a>
+      </div>
+    </div>
+    <div class="pcard r r4">
+      <div class="pimg"><img src="imagenes/Imperiales.jpg" alt="Mates Imperiales"><span class="pbadge">Gama Alta</span></div>
+      <div class="pinfo">
+        <p class="pcat">Premium</p>
+        <h3 class="pname">Mate Imperial</h3>
+        <div class="pprice">Gs. 280.000</div>
+        <p class="pdesc">Calabaza premium, virola cincelada y base trabajada a mano. La joya de la corona.</p>
+        <a class="pbtn" href="https://wa.me/595983465528?text=Hola!%20Me%20interesa%20el%20Mate%20Imperial%20🧉" target="_blank">💬 Consultar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 2 — 3 especiales -->
+  <div class="pgrid pgrid-3">
+    <div class="pcard r">
+      <div class="pimg"><img src="imagenes/Especial1.jpg" alt="Torpedo Premium"><span class="pbadge">Edición Especial</span></div>
+      <div class="pinfo">
+        <p class="pcat">Edición Especial</p>
+        <h3 class="pname">Torpedo Premium</h3>
+        <div class="pprice">Gs. 210.000</div>
+        <p class="pdesc">Cuero texturizado con detalles especiales y virola pulida. Distinción en cada sorbo.</p>
+        <a class="pbtn" href="https://wa.me/595983465528?text=Hola!%20Me%20interesa%20el%20Torpedo%20Premium%20🧉" target="_blank">💬 Consultar</a>
+      </div>
+    </div>
+    <div class="pcard r r2">
+      <div class="pimg"><img src="imagenes/Especial2.jpg" alt="Camionero Premium"><span class="pbadge">Edición Especial</span></div>
+      <div class="pinfo">
+        <p class="pcat">Edición Especial</p>
+        <h3 class="pname">Camionero Premium</h3>
+        <div class="pprice">Gs. 220.000</div>
+        <p class="pdesc">Cuero texturizado y terminaciones de alta gama para los materos más exigentes.</p>
+        <a class="pbtn" href="https://wa.me/595983465528?text=Hola!%20Me%20interesa%20el%20Camionero%20Premium%20🧉" target="_blank">💬 Consultar</a>
+      </div>
+    </div>
+    <div class="pcard r r3">
+      <div class="pimg"><img src="imagenes/Bombillas_de_Alpaca.jpg" alt="Bombillas"><span class="pbadge">Accesorio</span></div>
+      <div class="pinfo">
+        <p class="pcat">Complemento</p>
+        <h3 class="pname">Bombillas de Alpaca</h3>
+        <div class="pprice">Gs. 130.000</div>
+        <p class="pdesc">Filtro tipo cuchara, terminaciones detalladas y material de alta durabilidad.</p>
+        <a class="pbtn" href="https://wa.me/595983465528?text=Hola!%20Me%20interesan%20las%20Bombillas%20de%20Alpaca%20🧉" target="_blank">💬 Consultar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HISTORIA -->
+<section class="section historia" id="historia">
+  <div class="hfotos r">
+    <div class="hfoto hfoto-a"><img src="imagenes/Especial1.jpg" alt="Mate S&G"></div>
+    <div class="hfoto hfoto-b"><img src="imagenes/Imperiales.jpg" alt="Imperiales"></div>
+    <div class="hfoto-c"><div class="big">100%</div><div class="sm">Auténtico Uruguayo</div></div>
+    <div class="hbadge">S&G<br>Est. 2026</div>
+  </div>
+  <div class="r r2">
+    <div class="hlabel">Nuestra Historia</div>
+    <h2 class="hh2">De Montevideo a Hohenau:<br><em>La pasión por el buen mate</em></h2>
+    <p class="hp">S&G nace de la unión de dos amigos. Apasionados por la cultura matera, nos dimos cuenta de que encontrar un mate uruguayo de verdadera calidad en Paraguay era una tarea difícil.</p>
+    <p class="hp">Decidimos cambiar eso. Importamos directamente desde artesanos en Montevideo, trayendo calabazas seleccionadas y trabajos en cuero y alpaca de primer nivel. No vendemos simples recipientes; entregamos compañeros de rutinas, de charlas y de silencios.</p>
+    <hr class="hhr">
+    <div class="hfeats">
+      <div class="hfeat"><div class="hfeat-ico">📍</div><div><div class="hfeat-title">Origen Auténtico</div><div class="hfeat-desc">Traídos de talleres artesanales de Montevideo, Uruguay.</div></div></div>
+      <div class="hfeat"><div class="hfeat-ico">🏆</div><div><div class="hfeat-title">Calidad Premium</div><div class="hfeat-desc">Selección rigurosa de calabazas, cueros y alpaca.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOMBILLAS FEATURE -->
+<section class="bombillas">
+  <div class="bomb-visual">
+    <img src="imagenes/Bombillas_de_Alpaca.jpg" alt="Bombillas de Alpaca">
+  </div>
+  <div class="bomb-content r">
+    <p class="label label-light">03 — El Complemento Perfecto</p>
+    <h2 class="heading heading-light">Bombillas de<br><em>Alpaca</em></h2>
+    <p class="bomb-body">Resistentes al uso diario y diseñadas con precisión, garantizan una excelente filtración y larga durabilidad. Su brillo característico aporta elegancia en cada cebada.</p>
+    <div class="bomb-feats">
+      <div class="bomb-feat">Excelente filtración de yerba</div>
+      <div class="bomb-feat">Brillo y terminaciones cuidadas</div>
+      <div class="bomb-feat">Alta durabilidad al uso diario</div>
+      <div class="bomb-feat">Elegancia y tradición</div>
+    </div>
+    <div class="bomb-price">
+      <div class="bomb-price-num">Gs. 130.000</div>
+      <div class="bomb-price-label">por unidad</div>
+    </div>
+    <div style="margin-top:28px">
+      <a href="https://wa.me/595983465528?text=Hola!%20Me%20interesan%20las%20Bombillas%20de%20Alpaca%20🧉" target="_blank" class="btn btn-wa" style="width:fit-content">💬 Consultar stock</a>
+    </div>
+  </div>
+</section>
+
+<!-- GUÍA -->
+<section class="guia" id="guia">
+  <div class="guia-hd r">
+    <div class="guia-lbl">Guía de Cuidado</div>
+    <h2 class="guia-h2">Un buen mate es para <em>toda la vida</em></h2>
+    <p class="guia-sub">Cuidar tu mate de calabaza es un ritual en sí mismo. Seguí estos pasos para que tu compañero te dure muchísimos años.</p>
+  </div>
+  <div class="guia-steps">
+    <div class="gcard r"><div class="gico">💧</div><h3 class="gtitle">1. El Curado (Solo Calabaza)</h3><p class="gdesc">Llená el mate con yerba húmeda usada (sin lavar). Agregá agua a temperatura mate y dejalo reposar 12 horas. Repetí 2 a 3 días.</p></div>
+    <div class="gcard r r2"><div class="gico">🪄</div><h3 class="gtitle">2. La Limpieza</h3><p class="gdesc">Raspá suavemente el interior con una cucharita. Enjuagá solo con agua caliente, nunca uses detergente ni jabón.</p></div>
+    <div class="gcard r r3"><div class="gico">☀️</div><h3 class="gtitle">3. El Secado</h3><p class="gdesc">Secá muy bien con servilleta de papel y dejalo boca arriba en lugar ventilado. Evitá el sol directo.</p></div>
+  </div>
+  <div class="guia-tip r"><span>💡</span><span><strong>Tip S&G:</strong> Si elegís nuestro <em>Mate Tradicional de Cerámica</em>, no necesitás curarlo. ¡Solo lávalo y listo!</span></div>
+</section>
+
+<!-- CONFIANZA -->
+<section class="confianza">
+  <div class="confianza-hd r">
+    <p class="label" style="justify-content:center"><span></span>Compra con Confianza</p>
+    <h2 class="heading" style="text-align:center">Tu experiencia <em>importa</em></h2>
+  </div>
+  <div class="confianza-grid">
+    <div class="ccard r"><span class="cico">🚚</span><div class="ctitle">Envíos a todo el país</div><p class="cdesc">Llegamos a cada rincón de Paraguay. Costo entre Gs. 25.000 y 30.000 según la zona.</p></div>
+    <div class="ccard r r2"><span class="cico">⏱️</span><div class="ctitle">Entrega Rápida</div><p class="cdesc">Tiempo estimado de 1 a 2 días hábiles desde la confirmación del pedido.</p></div>
+    <div class="ccard r r3"><span class="cico">💳</span><div class="ctitle">Métodos de Pago</div><p class="cdesc">Aceptamos transferencia bancaria o efectivo al momento de la entrega.</p></div>
+    <div class="ccard r r4"><span class="cico">📍</span><div class="ctitle">Nuestra Base</div><p class="cdesc">Tienda 100% online desde Hohenau, Itapúa. Enviamos la tradición matera a todo el país.</p></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <p class="label r" style="justify-content:center;color:var(--oro)"><span style="background:var(--oro)"></span>Hablemos</p>
+  <h2 class="contacto-title r r2">¿Querés hacer<br>tu <em>pedido?</em></h2>
+  <div class="contacto-cards r r3">
+    <a href="https://wa.me/595983465528?text=Hola!%20Quiero%20hacer%20un%20pedido%20🧉" target="_blank" class="ccontact">
+      <span class="ccontact-ico">💬</span>
+      <div class="ccontact-lbl">WhatsApp — Alfredo</div>
+      <div class="ccontact-val">0983 465 528</div>
+    </a>
+    <a href="tel:+595981270339" class="ccontact">
+      <span class="ccontact-ico">📞</span>
+      <div class="ccontact-lbl">Teléfono — Nicolás</div>
+      <div class="ccontact-val">0981 270 339</div>
+    </a>
+    <a href="https://instagram.com/syg.mates" target="_blank" class="ccontact">
+      <span class="ccontact-ico">📸</span>
+      <div class="ccontact-lbl">Instagram</div>
+      <div class="ccontact-val">@syg.mates</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <img src="imagenes/Logo.png" alt="S&G">
+      <div class="fbrand-name">S&G Mates del Sur</div>
+      <div class="fbrand-sub">Desde Paraguay · Since 2026</div>
+      <p>Trascendiendo fronteras. Llevamos la auténtica tradición del mate uruguayo a cada rincón de Paraguay.</p>
+    </div>
+    <div>
+      <div class="fcol-title">Contacto</div>
+      <div class="fci"><span class="ico">📞</span><span>+595 983 465 528<br><small style="opacity:.6">Alfredo</small></span></div>
+      <div class="fci"><span class="ico">📞</span><span>+595 981 270 339<br><small style="opacity:.6">Nicolás</small></span></div>
+      <div class="fci"><span class="ico">📍</span><span>Hohenau, Itapúa<br>Paraguay</span></div>
+    </div>
+    <div>
+      <div class="fcol-title">Seguinos</div>
+      <a href="https://instagram.com/syg.mates" target="_blank" class="finsta">
+        <span style="font-size:26px">📸</span>
+        <div><div class="finsta-h">@syg.mates</div><div class="finsta-s">Etiquetanos en tus mates</div></div>
+      </a>
+    </div>
+  </div>
+  <hr class="fhr">
+  <div class="fbot">
+    <span>© 2026 S&G Mates del Sur. Todos los derechos reservados.</span>
+    <span>Hecho con ❤️ para la cultura matera</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/595983465528?text=Hola!%20Quiero%20consultar%20sobre%20sus%20mates%20🧉" target="_blank" class="wa-float">💬</a>
+
+<script>
+const c=document.getElementById('c'),cr=document.getElementById('cr');
+document.addEventListener('mousemove',e=>{
+  c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';
+  setTimeout(()=>{cr.style.left=e.clientX+'px';cr.style.top=e.clientY+'px';},90);
+});
+document.querySelectorAll('a,button,.pcard,.ccard,.gcard').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{c.classList.add('h');cr.classList.add('h')});
+  el.addEventListener('mouseleave',()=>{c.classList.remove('h');cr.classList.remove('h')});
+});
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');obs.unobserve(x.target);}}),{threshold:.08});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
